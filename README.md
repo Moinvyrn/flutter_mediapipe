@@ -2,12 +2,12 @@
 
 Pick a photo of a hand and the app finds its 21 joints on-device with Google MediaPipe, then draws the hand skeleton in Flutter.
 
-![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-Hand%20Landmarker-0097A7)
-![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)
-![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+![Flutter](.github/badges/flutter.svg)
+![Dart](.github/badges/dart.svg)
+![Kotlin](.github/badges/kotlin.svg)
+![MediaPipe](.github/badges/mediapipe-hand-landmarker.svg)
+![Platform](.github/badges/platform-android.svg)
+![License: MIT](.github/badges/license-mit.svg)
 
 <p align="center">
   <img src="docs/media/demo.gif" alt="Demo: a hand photo is loaded and its 21 landmarks are drawn" width="720">
