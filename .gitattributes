@@ -1,0 +1,6 @@
+linux/** linguist-generated
+windows/** linguist-generated
+macos/** linguist-generated
+ios/Runner/** linguist-generated=false
+**/GeneratedPluginRegistrant.* linguist-generated
+**/*.g.dart linguist-generated
