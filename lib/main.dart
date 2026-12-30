@@ -95,7 +95,10 @@ class _MyHomePageState extends State<MyHomePage> {
               margin: const EdgeInsets.all(20.0),
               child: image == null
                   ? null
-                  : Image(image: FileImage(File(image!.path))),
+                  : Image(
+                      image: FileImage(File(image!.path)),
+                      fit: BoxFit.contain,
+                    ),
             ),
             ElevatedButton(
               onPressed: onPickImage,

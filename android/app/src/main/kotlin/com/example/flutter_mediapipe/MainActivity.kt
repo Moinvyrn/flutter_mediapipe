@@ -21,6 +21,8 @@ class MainActivity: FlutterActivity() {
     private var scaleFactor: Float = 1f
     private var imageWidth: Int = 1
     private var imageHeight: Int = 1
+    private var offsetX: Float = 0f
+    private var offsetY: Float = 0f
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -80,9 +82,12 @@ class MainActivity: FlutterActivity() {
         val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
         val mpImage = BitmapImageBuilder(bitmap).build()
 
-        imageHeight = bitmap.width
-        imageWidth = bitmap.height
+        imageWidth = bitmap.width
+        imageHeight = bitmap.height
         scaleFactor = min(width * 1f / imageWidth, height * 1f / imageHeight)
+        // The preview centers the photo, so shift the landmarks by the same margin
+        offsetX = (width - imageWidth * scaleFactor) / 2
+        offsetY = (height - imageHeight * scaleFactor) / 2
 
         handLandmarker?.detect(mpImage)?.also { landmarkResult ->
             return listOf(landmarkResult)
@@ -101,19 +106,19 @@ class MainActivity: FlutterActivity() {
             for (landmark in handMark.landmarks()) {
                 for (normalizedLandmark in landmark) {
                     points.add(listOf(
-                        normalizedLandmark.x() * imageWidth * scaleFactor,
-                        normalizedLandmark.y() * imageHeight * scaleFactor,
+                        normalizedLandmark.x() * imageWidth * scaleFactor + offsetX,
+                        normalizedLandmark.y() * imageHeight * scaleFactor + offsetY,
                     ))
                 }
 
                 HandLandmarker.HAND_CONNECTIONS.forEach {
                     val start = listOf(
-                        landmark.get(it!!.start()).x() * imageWidth * scaleFactor,
-                        landmark.get(it.start()).y() * imageHeight * scaleFactor,
+                        landmark.get(it!!.start()).x() * imageWidth * scaleFactor + offsetX,
+                        landmark.get(it.start()).y() * imageHeight * scaleFactor + offsetY,
                     )
                     val end = listOf(
-                        landmark.get(it.end()).x() * imageWidth * scaleFactor,
-                        landmark.get(it.end()).y() * imageHeight * scaleFactor,
+                        landmark.get(it.end()).x() * imageWidth * scaleFactor + offsetX,
+                        landmark.get(it.end()).y() * imageHeight * scaleFactor + offsetY,
                     )
                     lines.add(listOf(start, end))
                 }
